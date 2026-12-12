@@ -30,9 +30,18 @@ python test.py --split test --out preds_test.csv
 - **Padding:** wav2vec2-base uses group norm over time and no attention mask, so each clip is encoded separately and the features are padded afterwards.
 - **Augmentation seed:** (seed, epoch, sample index), so workers never repeat each other and runs are reproducible.
 
+## Results
+
+5 epochs on a Mac CPU (outputs are saved in `Spoken_Grammar_Scoring.ipynb`). The best checkpoint is epoch 4.
+
+| | Pearson | RMSE |
+|---|---|---|
+| Model, 14 validation clips | 0.501 | 0.893 |
+| Always predict the train mean | - | 0.966 |
+
 ## Limitations
 
-The validation set has 14 clips, so metrics are noisy. The checkpoint is selected on that same set, which makes its score slightly optimistic.
+Validation predictions only span about 2.7 to 3.2, so the model ranks clips better than it predicts very low or high scores. The validation set has 14 clips, so metrics are noisy. The checkpoint is selected on that same set, which makes its score slightly optimistic.
 
 ## AI usage
 
